@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title></title>
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; connect-src https://YOUR_WORKER_DOMAIN; font-src 'self' data:; base-uri 'none'; form-action 'none'; frame-ancestors 'none'; upgrade-insecure-requests">
+  <meta name="color-scheme" content="dark" />
+  <style>
+    :root{
+      --bg:#05060a;--card:rgba(255,255,255,.06);--edge:rgba(255,255,255,.12);
+      --fg:#eaf2ff;--muted:#93a4b0;--accent:#ffd9a0;--accent2:#ffb347;--danger:#ff6b6b;--ok:#8affb0;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%;margin:0}
+    body{font-family: ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Ubuntu; background:var(--bg); color:var(--fg); overflow:hidden; display:flex; align-items:center; justify-content:center; padding:24px}
+    #field{position:fixed;inset:0;z-index:0}
+    .card{position:relative;z-index:2;width:min(92vw,560px);border-radius:22px;padding:22px 20px 18px;background:linear-gradient(180deg,rgba(255,255,255,.08),rgba(255,255,255,.02)); border:1px solid var(--edge); box-shadow:0 10px 40px rgba(0,0,0,.45),0 0 60px rgba(255,217,160,.08); backdrop-filter: blur(14px); animation:float 9s ease-in-out infinite}
+    @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+    .title{display:flex;align-items:center;justify-content:center;gap:10px;font-weight:800;letter-spacing:.5px; text-transform:uppercase; color:var(--accent); text-shadow:0 0 18px rgba(255,179,71,.35)}
+    .title .dot{width:8px;height:8px;border-radius:50%;background:conic-gradient(from 0deg,var(--accent),var(--accent2)); box-shadow:0 0 10px var(--accent2),0 0 20px var(--accent)}
+    form{display:grid;gap:14px;margin-top:12px}
+    label{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.14em;display:block;margin:4px 0 6px}
+    .input,.textarea{width:100%;padding:12px 14px;border-radius:12px;border:1px solid var(--edge); background:rgba(0,0,0,.35); color:var(--fg); outline:none; transition:border .2s, box-shadow .2s}
+    .input:focus,.textarea:focus{border-color:rgba(255,217,160,.65); box-shadow:0 0 0 4px rgba(255,217,160,.15)}
+    .textarea{min-height:140px;resize:vertical}
+    .row{display:grid;grid-template-columns:1fr auto; gap:10px; align-items:center}
+    .captcha-box{display:flex;align-items:center;gap:10px;border:1px dashed rgba(255,255,255,.22); background:rgba(255,255,255,.04); padding:8px 10px; border-radius:12px}
+    .captcha{font-weight:800; letter-spacing:1px; font-size:18px; color:var(--accent); text-shadow:0 0 10px var(--accent2),0 0 22px rgba(255,179,71,.45); user-select:none; min-width:86px; text-align:center}
+    .btn{appearance:none;border:0;border-radius:12px;padding:12px 16px;font-weight:800; cursor:pointer; background:linear-gradient(90deg,var(--accent),var(--accent2)); color:#000; box-shadow:0 10px 24px rgba(255,179,71,.25); transition:transform .06s ease, filter .2s ease}
+    .btn:active{transform:translateY(1px)}
+    .btn.secondary{background:transparent;color:var(--fg); border:1px solid var(--edge); box-shadow:none}
+    .status{min-height:18px;font-size:12px;color:var(--muted)}
+    @media (max-width:520px){.textarea{min-height:120px}}
+    .hpot{position:absolute;left:-9999px;opacity:0;height:0;width:0;pointer-events:none}
+.tg-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background-color: #0088cc;
+  color: white;
+  padding: 10px 20px;
+  border-radius: 6px;
+  font-size: 1rem;
+  font-weight: 600;
+  text-decoration: none;
+  overflow: hidden;
+  position: relative;
+}
+
+.tg-btn svg {
+  flex-shrink: 0;
+}
+
+.tg-btn::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -50%;
+  width: 50%;
+  height: 100%;
+  background: rgba(255,255,255,0.25);
+  transform: skewX(-25deg);
+  animation: shine 4s infinite;
+}
+
+@keyframes shine {
+  0% { left: -50%; }
+  20% { left: 120%; }
+  100% { left: 120%; }
+}
+
+.tg-btn:hover {
+  background-color: #007ab8;
+}
+  </style>
+</head>
+<body>
+  <canvas id="field"></canvas>
+  <div class="card">
+    <div class="title"><span class="dot"></span>Welcome!<span class="dot"></span>
+
+</div>
+<br>
+<div >
+	<center>
+	  <label for="message">Please leave your message using the form below. You can leave your Telegram ID at the end of your message to receive a response.</label>
+	<br>
+			<a href="https://t.me/likeGrey" target="_blank" class="tg-btn">
+  <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="currentColor" class="bi bi-telegram" viewBox="0 0 16 16">
+    <path d="M16 8A8 8 0 1 1 0 8a8 8 0 0 1 16 0M8.287 5.906q-1.168.486-4.666 2.01-.567.225-.595.442c-.03.243.275.339.69.47l.175.055c.408.133.958.288 1.243.294q.39.01.868-.32 3.269-2.206 3.374-2.23c.05-.012.12-.026.166.016s.042.12.037.141c-.03.129-1.227 1.241-1.846 1.817-.193.18-.33.307-.358.336a8 8 0 0 1-.188.186c-.38.366-.664.64.015 1.088.327.216.589.393.85.571.284.194.568.387.936.629q.14.092.27.187c.331.236.63.448.997.414.214-.02.435-.22.547-.82.265-1.417.786-4.486.906-5.751a1.4 1.4 0 0 0-.013-.315.34.34 0 0 0-.114-.217.53.53 0 0 0-.31-.093c-.3.005-.763.166-2.984 1.09"/>
+  </svg>
+  Direct message on Telegram
+</a>
+	</center>
+	</div>
+	<br>
+	
+    <form id="f" autocomplete="off" novalidate>
+      <input id="hpot" class="hpot" name="website" tabindex="-1" aria-hidden="true" />
+      <div>
+        <label for="title">Title</label>
+        <input id="title" class="input" maxlength="80" required placeholder="Short, descriptive title" />
+      </div>
+      <div>
+        <label for="message">Message</label>
+        <textarea id="message" class="textarea" maxlength="2000" required placeholder="Your message..."></textarea>
+      </div>
+      <div class="row">
+        <div class="captcha-box">
+          <div id="cText" class="captcha">—</div>
+          <input id="cInput" class="input" inputmode="numeric" pattern="[0-9]*" maxlength="6" placeholder="Answer" required />
+          <button id="cRefresh" class="btn secondary" type="button" aria-label="Refresh captcha">↻</button>
+        </div>
+        <button id="sendBtn" class="btn" type="submit">Send</button>
+      </div>
+      <div id="status" class="status"></div>
+    </form>
+  </div>
+  <script>
+    // Starfield optimized
+    (function(){
+      const c=document.getElementById('field'),x=c.getContext('2d',{alpha:false});
+      const DPR=Math.min(1.5,window.devicePixelRatio||1);
+      let W,H,stars=[];
+      function size(){W=innerWidth;H=innerHeight;c.width=W*DPR;c.height=H*DPR;c.style.width=W+'px';c.style.height=H+'px';x.setTransform(DPR,0,0,DPR,0,0)}
+      function reset(){
+        const n=Math.min(160,Math.floor((W*H)/11000));
+        stars=Array.from({length:n},()=>({x:Math.random()*W,y:Math.random()*H,z:Math.random()*1.2+.2,r:Math.random()*1.2+.3}));
+      }
+      function frame(){
+        x.fillStyle=getComputedStyle(document.documentElement).getPropertyValue('--bg');
+        x.fillRect(0,0,W,H);
+        for(const s of stars){
+          s.x-=s.z*0.4; 
+          if(s.x<-10){s.x=W+10;s.y=Math.random()*H;s.z=Math.random()*1.2+.2}
+          x.globalAlpha=0.5+s.z*0.5; 
+          x.beginPath(); 
+          x.arc(s.x,s.y,s.r,0,Math.PI*2); 
+          x.fillStyle='rgba(255,217,160,.85)'; 
+          x.fill();
+        }
+        requestAnimationFrame(frame);
+      }
+      addEventListener('resize',()=>{size();reset()},{passive:true});
+      size();reset();frame();
+    })();
+    // Form logic
+    (()=>{
+      const el=id=>document.getElementById(id);
+      const f=el('f'), title=el('title'), msg=el('message'), cText=el('cText'), cInput=el('cInput'), cRefresh=el('cRefresh'), status=el('status'), btn=el('sendBtn');
+      let cap={a:0,b:0,op:'+'};
+      function ri(min,max){return Math.floor(Math.random()*(max-min+1))+min}
+      function gen(){
+        const ops=['+','-','×'];
+        let a=ri(3,97), b=ri(2,13), op=ops[ri(0,ops.length-1)];
+        if(op==='-' && b>a)[a,b]=[b,a];
+        cap={a,b,op}; cText.textContent=`${a} ${op} ${b}`; cInput.value='';
+      }
+      function evalCap({a,b,op}){return op==='+'?a+b: op==='-'?a-b: a*b}
+      let startTs=Date.now();
+      const tooManyRepeats=s=>/(.)\1{6,}/.test(s);
+      const hasURL=s=>/https?:\/\//i.test(s);
+      cRefresh.addEventListener('click',gen);
+      f.addEventListener('submit',async e=>{
+        e.preventDefault(); status.textContent='';
+        if(el('hpot').value)return;
+        const t=title.value.trim(), m=msg.value.trim();
+        if(!t||!m){status.textContent='Title and message are required.';return;}
+        if(m.length<12){status.textContent='Message too short.';return;}
+        if(tooManyRepeats(m)||tooManyRepeats(t)){status.textContent='Looks like spam.';return;}
+        if(hasURL(m)||hasURL(t)){status.textContent='Links are not allowed.';return;}
+        const userAns=Number(cInput.value.trim());
+        if(!Number.isFinite(userAns)||userAns!==evalCap(cap)){status.textContent='Captcha incorrect.';return;}
+        btn.disabled=true;btn.textContent='Sending…';
+        const payload={title:t,message:m,captcha:{a:cap.a,b:cap.b,op:cap.op,answer:userAns},typingMs:Math.min(120000,Math.max(0,Date.now()-startTs))};
+        try{
+          const res=await fetch('https://YOUR_WORKER_DOMAIN/send',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload),keepalive:true});
+          if(res.ok){status.style.color='var(--ok)';status.textContent='Sent ✓';msg.value='';title.value='';gen();startTs=Date.now();}
+          else{status.style.color='var(--danger)';status.textContent=(await res.text())||'Send failed';}
+        }catch(err){status.style.color='var(--danger)';status.textContent='Network error';}
+        finally{btn.disabled=false;btn.textContent='Send';}
+      });
+      gen();
+    })();
+  </script>
+</body>
+</html>
