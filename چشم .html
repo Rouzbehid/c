@@ -1,0 +1,145 @@
+<!DOCTYPE html><html lang="fa">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Evil Eye – Solid Blue/Black Card</title>
+  <style>
+    :root{
+      /* کاملاً بدون گرادینت؛ رنگ‌ها خالص و زنده */
+      --page:#070b12;        /* مشکی-آبی خالص */
+      --card:#0c1426;        /* بدنه کارت */
+      --stroke:#1b2b4a;      /* خط مرزی تیز */
+      --title:#f5fbff;       /* تیتر */
+      --muted:#a6c4ff;       /* متن فرعی */
+      --fg:#ffffff;          /* متن اصلی */
+      --blue:#00b2ff;        /* آبی نئونی خالص */
+      --green:#22ea65;       /* سبز رشد */
+    }*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0; background:var(--page); color:var(--fg);
+  display:grid; place-items:center; font-family:ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, "IRANYekan", Arial;
+}
+
+/* ===== Card ===== */
+.card{
+  direction:ltr; /* محتوای انگلیسی */
+  background:var(--card);
+  border:1px solid var(--stroke);
+  border-radius:28px;
+  width: 560px;
+  min-height: 160px;
+  padding: 22px 26px;
+  display:grid;
+  grid-template-columns: 110px 1fr auto; /* چشم | اطلاعات | درصد */
+  gap: 18px;
+  align-items:center;
+  box-shadow: 0 22px 50px rgba(0,0,0,.8), 0 2px 0 #0a1222 inset; /* عمق تیز بدون گرادینت */
+  transition: transform .35s cubic-bezier(.2,.8,.2,1), box-shadow .35s;
+}
+.card:hover{ transform: translateY(-4px); box-shadow: 0 30px 70px rgba(0,0,0,.9), 0 2px 0 #0a1222 inset; }
+
+/* نوارهای باریک بالا/پایین برای شارپ‌بودن بدون گرادینت */
+.card::before, .card::after{
+  content:""; position:absolute; left:24px; right:24px; height:1px; background:#0f203b; border-radius:1px;
+}
+.card::before{ top:18px; }
+.card::after{ bottom:18px; }
+
+/* ===== Eye ===== */
+.eye-wrap{ position:relative; width:110px; height:110px; display:grid; place-items:center; }
+.ring{ position:absolute; inset:0; border-radius:50%; border:2px solid var(--blue); box-shadow:0 0 16px rgba(0,178,255,.8); filter:saturate(130%); }
+.eye{
+  width:92px; height:92px; border-radius:50%;
+  image-rendering:-webkit-optimize-contrast; image-rendering:crisp-edges;
+  filter: contrast(112%) brightness(108%) saturate(115%);
+  animation: float 5s ease-in-out infinite;
+}
+/* جرقه‌ی مینیمال دور چشم */
+.spark{ position:absolute; left:50%; top:50%; width:7px; height:7px; background:var(--blue); border-radius:50%;
+  box-shadow:0 0 10px rgba(0,178,255,.9);
+  animation: orbit 6s linear infinite; opacity:.9;
+}
+
+/* ===== Info ===== */
+.info{ display:flex; flex-direction:column; gap:8px; }
+.title{ margin:0; font-size:26px; font-weight:800; color:var(--title); letter-spacing:.3px; text-shadow:0 0 10px rgba(0,178,255,.65); }
+.sub{ margin:0; font-size:15px; color:var(--muted); font-weight:600; }
+
+.price{ display:flex; align-items:center; gap:10px; font-weight:800; font-size:22px; color:#eefeFF; text-shadow:0 0 8px rgba(0,178,255,.5); }
+.gem{ width:18px; height:18px; display:inline-block; }
+
+/* ===== Trend ===== */
+.trend{ display:inline-flex; align-items:center; gap:8px; padding:10px 16px; border-radius:14px; border:1px solid rgba(34,234,101,.65);
+  background: rgba(34,234,101,.08); color:var(--green); font-weight:800; font-size:16px; letter-spacing:.2px;
+  text-shadow:0 0 10px rgba(34,234,101,.6); box-shadow:0 0 18px rgba(34,234,101,.25);
+  animation: trendPulse 2.2s ease-in-out infinite;
+}
+.trend svg{ width:18px; height:18px; animation: nudge 1.6s ease-in-out infinite; }
+
+/* ===== Animations (بدون گرادینت) ===== */
+@keyframes float{ 0%,100%{ transform: translateY(0) rotate(0deg);} 50%{ transform: translateY(-8px) rotate(.6deg);} }
+@keyframes orbit{ from{ transform: rotate(0turn) translateX(58px) rotate(0turn);} to{ transform: rotate(1turn) translateX(58px) rotate(-1turn);} }
+@keyframes trendPulse{ 0%,100%{ transform: scale(1); box-shadow:0 0 18px rgba(34,234,101,.25);} 45%{ transform: scale(1.06); box-shadow:0 0 28px rgba(34,234,101,.5);} }
+@keyframes nudge{ 0%,100%{ transform: translateX(0);} 50%{ transform: translateX(2px);} }
+
+/* دسترسی؛ در صورت کاهش موشن */
+@media (prefers-reduced-motion: reduce){
+  .eye,.spark,.trend, .trend svg, .card{ animation:none !important }
+}
+
+/* ریسپانسیو */
+@media (max-width:640px){
+  .card{ width:92vw; grid-template-columns: 86px 1fr; grid-auto-rows:auto; row-gap:14px; }
+  .eye-wrap{ width:86px; height:86px; }
+  .eye{ width:72px; height:72px; }
+  .trend{ grid-column:1 / -1; justify-self:end; }
+}
+
+  </style>
+</head>
+<body>
+  <article class="card" aria-label="Evil Eye token">
+    <div class="eye-wrap">
+      <span class="ring" aria-hidden="true"></span>
+      <img class="eye" src="https://giftcharts.com/_next/image?url=%2Fgifts%2FevilEye.webp&w=256&q=100" alt="Evil Eye" />
+      <span class="spark" aria-hidden="true"></span>
+    </div><div class="info">
+  <h1 class="title">Evil Eye</h1>
+  <p class="sub">Floor Price</p>
+  <div class="price">
+    <svg class="gem" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <path d="M3 8.5L7.2 3h9.6L21 8.5 12 21 3 8.5Z" stroke="#e6f6ff" stroke-width="2" stroke-linejoin="round"/>
+      <path d="M7.2 3 12 21M16.8 3 3 8.5h18L7.2 3Z" stroke="#e6f6ff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+    <span>3.15 TON</span>
+  </div>
+</div>
+
+<div class="trend" title="24h change">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <path d="M3 17l6-6 5 5 7-10"/>
+  </svg>
+  <span>19.35%</span>
+</div>
+
+  </article>  <script>
+    // پارالاکس بسیار ظریف برای چشم (شناوری پویا)
+    (function(){
+      const eye = document.querySelector('.eye');
+      const wrap = document.querySelector('.eye-wrap');
+      let aimX = 0, aimY = 0, x = 0, y = 0;
+      function tick(){
+        x += (aimX - x) * 0.08; y += (aimY - y) * 0.08;
+        wrap.style.transform = `translate(${x}px, ${y}px)`;
+        requestAnimationFrame(tick);
+      }
+      window.addEventListener('mousemove', (e)=>{
+        const rect = wrap.getBoundingClientRect();
+        aimX = (e.clientX - (rect.left + rect.width/2)) * 0.01; // بسیار ریز
+        aimY = (e.clientY - (rect.top + rect.height/2)) * 0.01;
+      });
+      tick();
+    })();
+  </script></body>
+</html>
